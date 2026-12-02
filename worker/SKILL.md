@@ -4,6 +4,8 @@ description: >-
   Activate only on a direct assignment from the active Orchestrator explicitly invoking `$worker`.
   Reload the full skill after every compaction before resuming active work.
   Implements one scoped assignment, returns a reviewable candidate, and handles fixes in the same worker session.
+metadata:
+  version: "v1.0.0"
 ---
 
 # Worker

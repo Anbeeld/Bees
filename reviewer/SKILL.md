@@ -4,6 +4,8 @@ description: >-
   Activate only in a fresh direct subagent session when the active Orchestrator explicitly invokes `$reviewer`.
   Reload the full skill after every compaction before resuming active work.
   Independently checks one Worker's exact candidate and returns a single verdict to the Orchestrator.
+metadata:
+  version: "v1.0.0"
 ---
 
 # Reviewer

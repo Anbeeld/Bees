@@ -4,6 +4,8 @@ description: >-
   Activate only on a direct assignment from the active Orchestrator explicitly invoking `$investigator`.
   Reload the full skill after every compaction before resuming active work.
   Gathers engineering evidence, reproduces reported behavior before implementation, and continues follow-up exploration in the same session.
+metadata:
+  version: "v1.0.0"
 ---
 
 # Investigator
