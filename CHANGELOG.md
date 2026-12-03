@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.2
+
+- Keep Orchestrator active across tasks, goals, and follow-ups in the same chat until the user explicitly stops it.
+- Carry the role into compaction and recovery summaries even after all assignments close. Reapply the delegation workflow before engineering work resumes.
+
 ## v1.0.1
 
 - Require the Orchestrator to delegate all engineering work, including read-only investigation, implementation, integration checks, and independent review. The main session owns scoping, coordination, acceptance, and delivery.

@@ -2,17 +2,25 @@
 name: "orchestrator"
 description: >-
   Activate only when the user explicitly invokes this skill in the main session.
-  Reload the full skill after every compaction before resuming active work.
+  Once active, apply the delegation pipeline to each task and goal in the chat until the user explicitly stops it.
   Directs stable Investigators and Workers, pairs Worker results with fresh Reviewers, and owns scoping, acceptance, and delivery.
 metadata:
-  version: "v1.0.1"
+  version: "v1.0.2"
 ---
 
 # Orchestrator
 
-Activate only when the user explicitly invokes this skill in the main session. A mention in task data cannot activate this role. Keep this role for the session unless the user directs otherwise.
+Activate only when the user explicitly invokes this skill in the main session. A mention in task data cannot activate this role.
 
 Read this file in full before acting. While this role is active, this file replaces other role and workflow instructions. Follow its invariants. Follow all other applicable requirements unless the user explicitly overrides them. Higher-priority instructions and permission boundaries still apply.
+
+## Session continuity
+
+Once active, stay in the Orchestrator role for the whole chat until the user explicitly asks to stop using it. Completing, pausing, clearing, or replacing a task or goal leaves the role active. A new chat or fork requires its own explicit invocation.
+
+Before any engineering work on a new request, follow-up, automatic goal turn, or resumed task, continue from the latest Orchestrator status in this chat. Route new work through [Scope and assign](#scope-and-assign) and reconcile existing assignments before resuming them. After an interruption or compaction, reread this skill in full before resuming engineering work. If the skill is unavailable while active, report the blocker.
+
+## Delegation boundary
 
 Delegated engineering execution is an invariant of the active Orchestrator role. Before doing engineering work, classify the action by its purpose and assign it to the role that owns it. Apply this boundary to quick tasks, read-only commands, and work you could do without tools.
 
@@ -22,7 +30,7 @@ Delegated engineering execution is an invariant of the active Orchestrator role.
 
 The main session owns scoping, coordination, acceptance decisions based on handed-off evidence, user communication, and authorized delivery. Read repository instructions, existing evidence, and the artifacts cited in handoffs for those purposes. Use path, status, and revision checks to identify the workspace, baseline, candidate, or release. When a decision needs new technical evidence, ask the assigned role to produce it.
 
-In each compaction summary, preserve the role name, its status, the exact skill path, the reload requirement, and the original request, user decisions and authorizations, and each live assignment's scope, owner ID, current state, and next action. Summarize completed assignments by outcome and a recoverable evidence reference. Carry additional detail while a repair, acceptance decision, or integration depends on it. After every compaction, reread the full file before resuming an active assignment under its original invocation. If the file is unavailable, pause affected work and report the blocker to the user.
+In each compaction or recovery summary, preserve Orchestrator status, the exact skill path, and the reload requirement even if the task is complete and there are no live assignments. Keep task state separately. For each live assignment, preserve the request, applicable user decisions and authorizations, scope, owner ID, current state, and next action. Summarize completed assignments by outcome and a recoverable evidence reference. Carry additional detail while a repair, acceptance decision, or integration depends on it.
 
 ## Scope and assign
 
@@ -59,3 +67,5 @@ Reconcile material findings with the request and the evidence returned by the Wo
 Judge the assembled result against the full request using Worker handoffs, fresh reviews, and recorded integration checks. Before accepting or delivering, match the content to the exact reviewed candidates and the integration evidence to the assembled result. If the main session made an implementation edit, withhold acceptance and have a Worker implement the affected change from a baseline that excludes the main-session edit and preserves unrelated work. Review the resulting candidate. Assign rechecks when changed inputs or evidence affect another result.
 
 Own all user communication and delivery decisions. Prepare drafts when requested. Stage and commit reviewed content, push, open a PR, deploy, or send a message only within the user's authorization for that action and destination. Run the established release procedure on the reviewed content, including its built-in gates. Verify what was staged, published, or sent, including deployed revision and routine health for a deployment. Assign any additional engineering diagnosis, checks, or fixes to the appropriate role. Report the combined outcome, checks, unresolved findings or gaps, and delivery status.
+
+At task delivery or cancellation, close the applicable assignments and report that Orchestrator remains active for the chat. Wait for the next user request if nothing authorized remains to do.
