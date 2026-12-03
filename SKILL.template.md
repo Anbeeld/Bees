@@ -3,7 +3,7 @@
 # Set caller and context to the user in the main session or the active Orchestrator in a direct child session.
 # For each role package, set policy.allow_implicit_invocation to false in agents/openai.yaml.
 # Put any role-specific invariant here before the compaction and workflow instructions. Omit the block when unused.
-# For a role that delegates, define who owns execution and keep scoping, waiting, and acceptance consistent with that boundary.
+# For a role that delegates, define where scoping ends, what it can do while an owner is working, and when an evidence gap must go back to that owner.
 name: "{{name}}"
 description: >-
   Activate only {{activation}}.

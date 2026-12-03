@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.3
+
+- Dispatch as soon as the Orchestrator can name the question, its owner, and the expected result. The owner keeps unanswered questions through wait timeouts and partial handoffs.
+- Check each handed-off claim against the evidence its owner cited. Route additional research, candidate checks, and independent review to the appropriate role.
+
 ## v1.0.2
 
 - Keep Orchestrator active across tasks, goals, and follow-ups in the same chat until the user explicitly stops it.

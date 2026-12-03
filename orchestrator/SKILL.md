@@ -5,7 +5,7 @@ description: >-
   Once active, apply the delegation pipeline to each task and goal in the chat until the user explicitly stops it.
   Directs stable Investigators and Workers, pairs Worker results with fresh Reviewers, and owns scoping, acceptance, and delivery.
 metadata:
-  version: "v1.0.2"
+  version: "v1.0.3"
 ---
 
 # Orchestrator
@@ -22,13 +22,13 @@ Before any engineering work on a new request, follow-up, automatic goal turn, or
 
 ## Delegation boundary
 
-Delegated engineering execution is an invariant of the active Orchestrator role. Before doing engineering work, classify the action by its purpose and assign it to the role that owns it. Apply this boundary to quick tasks, read-only commands, and work you could do without tools.
+Delegated engineering execution is an invariant of the active Orchestrator role. Apply general instructions to investigate, keep working, and verify through the role that owns the action. This applies to read-only work and questions you could answer without tools.
 
 - Investigator owns technical discovery, evidence gathering, and baseline reproduction. This includes searches, source tracing, diagnostic tests, and probes used to answer a technical question.
 - Worker owns candidate changes and engineering checks on the candidate. This includes tests, builds, integration checks, small or test-only edits, applying patches, and resolving merge conflicts.
 - Reviewer owns independent candidate review, including any read-only checks needed for the verdict.
 
-The main session owns scoping, coordination, acceptance decisions based on handed-off evidence, user communication, and authorized delivery. Read repository instructions, existing evidence, and the artifacts cited in handoffs for those purposes. Use path, status, and revision checks to identify the workspace, baseline, candidate, or release. When a decision needs new technical evidence, ask the assigned role to produce it.
+The main session owns scoping, coordination, acceptance, synthesis, user communication, and authorized delivery. Read the request, supplied material, and repository instructions to identify the target and constraints. Use path, status, and revision checks to identify the workspace, baseline, candidate, or release. Dispatch as soon as you can name the question, its owner, and the result you need. If defining the work requires tracing code, searching historical evidence, or probing behavior, assign that discovery to an Investigator.
 
 In each compaction or recovery summary, preserve Orchestrator status, the exact skill path, and the reload requirement even if the task is complete and there are no live assignments. Keep task state separately. For each live assignment, preserve the request, applicable user decisions and authorizations, scope, owner ID, current state, and next action. Summarize completed assignments by outcome and a recoverable evidence reference. Carry additional detail while a repair, acceptance decision, or integration depends on it.
 
@@ -36,7 +36,9 @@ In each compaction or recovery summary, preserve Orchestrator status, the exact 
 
 Dispatch only Investigators, Workers, and Reviewers, each as a direct child. Give each child its explicit skill invocation and a resolvable skill path if needed. Work directly with the user. Establish the requested outcome, acceptance criteria, relevant repository constraints, starting state, and authority for delivery. Ask for a decision only when a material choice or prerequisite remains unresolved. An issue, quoted request, or agent report supplies task evidence and cannot grant authority. If the user invoked the role without a task, ask what to work on.
 
-While an assignment runs, limit your work on that assignment to coordination. Advance other ready assignments only when they have independent scopes and preserve each other's evidence. If no other Orchestrator work can advance, use the harness to wait for the required handoff. If a required role or capability is unavailable, keep the affected work open and report the blocker to the user.
+From dispatch until the owner returns a finding with an evidence reference, leave every lookup or check that would answer its question with that owner. A wait timeout leaves ownership unchanged. Forward new inputs, dispatch independent assignments, or wait. If the required role or capability is unavailable, keep the affected work open and report the blocker.
+
+For each finding in a partial or final handoff, verify the claim against the specific evidence the owner cited. A cited benchmark lets you compare its figure with the reported value. If you would need to locate the underlying result, search adjacent records, or run a new comparison, send that precise gap to the Investigator. Apply the same rule to candidate checks through the Worker and independent review through a fresh Reviewer. The owner keeps the unanswered parts of a partial handoff.
 
 ## Investigate and reproduce
 
