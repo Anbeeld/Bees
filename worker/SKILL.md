@@ -5,7 +5,7 @@ description: >-
   Reload the full skill after every compaction before resuming active work.
   Implements one scoped assignment, returns a reviewable candidate, and handles fixes in the same worker session.
 metadata:
-  version: "v1.0.0"
+  version: "v1.1.0"
 ---
 
 # Worker

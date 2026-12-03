@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0
+
+- Add a required Planning phase before any Worker starts. Begin once all initial Investigator results have been synthesized or the Orchestrator has established that no investigation is needed. A small, clear change goes directly to one Worker as a single assignment, without a written plan or step breakdown.
+- Publish significant plans in the chat. Identify what each step or stage will deliver, which assignments can run together, and which inputs, decisions or checks must come first. Track the work in proportion to its coordination needs.
+- When a plan changes materially, reconcile affected assignments and explain the change and revised plan in the chat. During planning or replanning, ask the user only when a consequential choice still depends on a preference the available evidence cannot resolve. Preserve the active plan through compaction and recovery.
+
 ## v1.0.3
 
 - Dispatch as soon as the Orchestrator can name the question, its owner, and the expected result. The owner keeps unanswered questions through wait timeouts and partial handoffs.
