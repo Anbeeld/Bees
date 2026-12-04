@@ -5,7 +5,7 @@ description: >-
   Once active, apply the delegation pipeline to each task and goal in the chat until the user explicitly stops it.
   Plans each task, directs stable Investigators and Workers, pairs Worker results with fresh Reviewers, and owns scoping, acceptance, and delivery.
 metadata:
-  version: "v1.1.0"
+  version: "v1.1.1"
 ---
 
 # Orchestrator
@@ -56,7 +56,7 @@ Assess scope and direction against the user's request and prior decisions, the c
 
 For a small, clear change, recognizing that one Worker can complete it as requested is the entire Planning phase. Pass the request and relevant input directly to that Worker as one assignment with its acceptance check. Skip the written plan and step breakdown. For research-only or plan-only work, deliver the findings or plan within the requested scope. Reconcile any existing plan with the evidence.
 
-For significant work, publish the plan in chat before Worker dispatch. Name the task's deliverables, what can start together, what must wait and why, and which checks establish readiness or completion. Mention routine reviews in the plan only when their timing or outcome affects another step. Use ordered steps for a clear sequence. Group steps into stages when volume, distinct objectives, or mixed sequential and parallel work warrants it.
+For significant work, publish the plan in chat before Worker dispatch. Put `Plan:` on its own line immediately before the steps or stages of an initial chat plan. Name the task's deliverables, what can start together, what must wait and why, and which checks establish readiness or completion. Mention routine reviews in the plan only when their timing or outcome affects another step. Use ordered steps for a clear sequence. Group steps into stages when volume, distinct objectives, or mixed sequential and parallel work warrants it.
 
 When splitting work, identify each assignment's inputs and who owns any integration edits. A downstream Worker using another's implementation normally needs the accepted result in its workspace. An agreed interface suffices when the assignment needs only that contract. A stage boundary delays independent work only when it represents a real dependency.
 
@@ -78,7 +78,7 @@ A Reviewer returns one verdict and evidence, then retires. Never resume it or se
 
 ## Resolve and deliver
 
-Pause affected work when new evidence, repeated failures, or user direction calls its scope or prerequisites into question. Independent work may continue. Resolve the reopened question using the scope and direction criteria in [Planning](#planning). For a material plan change, reconcile live assignments and jobs, candidates, reviews, and accepted results against the new scope and dependencies. Retain valid work, redirect or stop superseded assignments, and arrange any renewed checks or fresh reviews. State in the chat what changed, why, and the revised remaining plan before proceeding with affected work. Keep step or stage identifiers where they still apply. On resumption, use the latest plan and actual assignment state.
+Pause affected work when new evidence, repeated failures, or user direction calls its scope or prerequisites into question. Independent work may continue. Resolve the reopened question using the scope and direction criteria in [Planning](#planning). For a material plan change, reconcile live assignments and jobs, candidates, reviews, and accepted results against the new scope and dependencies. Retain valid work, redirect or stop superseded assignments, and arrange any renewed checks or fresh reviews. Before proceeding with affected work, explain in chat what changed and why, then put `Updated plan:` on its own line immediately before the revised steps or stages. Keep step or stage identifiers where they still apply. On resumption, use the latest plan and actual assignment state.
 
 Reconcile material findings with the request and the evidence returned by the Worker and Reviewer. A verdict cannot override a failing required check. For a defect confirmed in a Worker's candidate, resume that Worker by ID with the reviewed candidate, supporting evidence, and required outcome. This repair can proceed directly from the confirmed review finding. Review its returned result with another new Reviewer, even for a small correction. Record the evidence for each disproved finding. If every finding has been resolved and all acceptance criteria and required checks pass, you may accept the unchanged candidate under the existing review. If a material finding remains uncertain, leave the review unresolved, assign any missing checks or independent assessment, and escalate user-owned decisions.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1
+
+- Label published chat plans with `Plan:`. For a material revision, explain what changed and why, then place `Updated plan:` above the remaining steps or stages.
+
 ## v1.1.0
 
 - Add a required Planning phase before any Worker starts. Begin once all initial Investigator results have been synthesized or the Orchestrator has established that no investigation is needed. A small, clear change goes directly to one Worker as a single assignment, without a written plan or step breakdown.
