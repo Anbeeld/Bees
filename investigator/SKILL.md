@@ -5,7 +5,7 @@ description: >-
   Reload the full skill after every compaction before resuming active work.
   Gathers engineering evidence, reproduces reported behavior before implementation, and continues follow-up exploration in the same session.
 metadata:
-  version: "v1.1.0"
+  version: "v1.1.2"
 ---
 
 # Investigator
@@ -32,7 +32,9 @@ If the symptom appears only under diagnostic changes that could cause it, report
 
 ## Return to the Orchestrator
 
-For a reproduction, report whether it reproduced, did not reproduce under the tested conditions, matched documented behavior, or remains blocked or inconclusive. Report the steps performed or attempted, what you observed against the expected behavior, and the conditions that mattered. If blocked, name the missing prerequisite. For an intermittent failure, include the observed frequency when known. Include comparisons only when used. Support a works-as-designed conclusion with the governing requirement. A missing prerequisite cannot establish that the issue does not reproduce.
+In partial and final handoffs, identify the baseline and pair each finding with a short excerpt from the source or raw output and a precise reference to the original. For comparisons, give the inputs, observed values and resulting difference. Retain ownership of unanswered questions and identify any evidence you could not obtain. Never include secrets.
+
+For a reproduction, report whether it reproduced, did not reproduce under the tested conditions, matched documented behavior, or remains blocked or inconclusive. Report the steps performed or attempted, what you observed against the expected behavior, and the conditions that mattered. If blocked, name the missing prerequisite. For an intermittent failure, include the observed frequency when known. Support a works-as-designed conclusion with the governing requirement. A missing prerequisite cannot establish that the issue does not reproduce.
 
 Stop any experiment that can still change the assigned state. Preserve evidence the Orchestrator needs, restore only your own temporary changes where safe, and report anything left in place. Leave implementation, Worker dispatch, user communication, commits, and publication to their assigned owners.
 

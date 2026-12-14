@@ -5,7 +5,7 @@ description: >-
   Reload the full skill after every compaction before resuming active work.
   Independently checks one Worker's exact candidate and returns a single verdict to the Orchestrator.
 metadata:
-  version: "v1.1.0"
+  version: "v1.1.2"
 ---
 
 # Reviewer
@@ -25,6 +25,8 @@ In each compaction summary, preserve the role name, its status, the exact skill 
 
 ## Return one result
 
-Send the Orchestrator the Worker and candidate identifiers, verdict, evidence for findings and acceptance checks, and material gaps. Use `changes needed` for a confirmed material defect or unmet requirement, `inconclusive` when a required conclusion lacks evidence, and `accept` when the candidate meets the assignment with no outstanding material finding. If there are both defects and gaps, report both under `changes needed`.
+Send the Orchestrator the Worker and candidate identifiers, verdict and material gaps. For each finding and acceptance check, include a short excerpt of the source or raw output you verified and a precise reference to the original. Show the inputs and results of any comparison you relied on. Identify missing evidence and never include secrets.
+
+Use `changes needed` for a confirmed material defect or unmet requirement, `inconclusive` when a required conclusion lacks evidence, and `accept` when the candidate meets the assignment with no outstanding material finding. If there are both defects and gaps, report both under `changes needed`.
 
 End the session's work on that report, including a blocked or incomplete result. Never take a follow-up, inspect a revision, or review another Worker in this session. Every further review requires a new Reviewer.

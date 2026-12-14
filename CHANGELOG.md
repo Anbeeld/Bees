@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.2
+
+- Investigators, Workers, and Reviewers include concise raw evidence and source references in handoffs. The Orchestrator assesses that evidence in chat and delegates any additional inspection, extraction, or comparison.
+- Reconcile assignments, candidate versions, and review status after compaction, interruption, or a workflow correction. Restore missed checks and reviews before proceeding.
+- Review returned scratch candidates before integration and stage only accepted content. Keep progress updates focused on decisions, material findings, blockers, and milestones.
+
 ## v1.1.1
 
 - Label published chat plans with `Plan:`. For a material revision, explain what changed and why, then place `Updated plan:` above the remaining steps or stages.

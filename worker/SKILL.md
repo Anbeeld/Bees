@@ -5,7 +5,7 @@ description: >-
   Reload the full skill after every compaction before resuming active work.
   Implements one scoped assignment, returns a reviewable candidate, and handles fixes in the same worker session.
 metadata:
-  version: "v1.1.0"
+  version: "v1.1.2"
 ---
 
 # Worker
@@ -28,7 +28,9 @@ Route decisions, findings, and draft material to the Orchestrator. Leave user co
 
 ## Hand off and handle fixes
 
-Stop all writes to the candidate, including writes by background jobs. Run the relevant checks on that stable state. Identify the candidate once and group its checks, results, and relevant raw output or accessible references under it. Label any check run against a different state. Include the baseline and any unresolved gaps.
+Stop all writes to the candidate, including writes by background jobs. Run the relevant checks on that stable state. In partial and final handoffs, identify the baseline and candidate once and label any check run against a different state.
+
+For each finding or check, include the result and a short excerpt of the supporting source or raw output inline. Give precise references the Reviewer can open independently to inspect the full evidence. For comparisons, report both inputs, measured values and the difference. Flag missing evidence and unresolved checks. Never include secrets.
 
 When the Reviewer can open the same stable worktree, give its path and the changed paths, including staged, unstaged, and in-scope untracked files. For a different workspace, a moving candidate, or a revision comparison, supply a pinned revision, patch, or snapshot that captures the reviewed state, including any relevant uncommitted and new files. For a read-only assignment, identify the returned artifact and its sources.
 
