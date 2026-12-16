@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+
+- Add a review/repair circuit breaker per assignment: cap direct repair loops at 3 non-accept verdicts (or 2 when the same defect class recurs or the diff expands instead of converging), preserve the count through compaction, and require splitting, re-investigating, deferring off-critical-path work, or escalating to the user rather than auto-accepting or retrying indefinitely.
+- Keep fresh Reviewers and require each Reviewer to finish a full pass over the assigned scope and report all confirmed material defects in one report, without failing a candidate on out-of-scope polish or non-blocking nits.
+- Retire Workers once their scoped deliverable is accepted or closed and spawn a fresh Worker for each subsequent distinct deliverable, avoiding perpetual subsystem-scoped sessions.
+- Require Planning to check the runtime and compute feasibility of self-authored gates, sequence critical-path deliverables and mandatory repo checks ahead of secondary harnesses or polish, and keep Worker deliverables bounded in size.
+
 ## v1.1.2
 
 - Investigators, Workers, and Reviewers include concise raw evidence and source references in handoffs. The Orchestrator assesses that evidence in chat and delegates any additional inspection, extraction, or comparison.
